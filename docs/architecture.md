@@ -7,12 +7,11 @@ Contents:
 - What is stored
 - What can be enforced
 - Runtime
+- Installation
 - Size limits
 
 ## Purpose
-Andante makes a coding agent work in small steps and wait for a person's approval after each one. It works for any language, because it only looks at files, git diffs and approvals.
-
-The aim is to make generated code easy to engage with, by delivering it in pieces small enough to read. Andante trusts the developer to read them. It never quizzes anyone or asks for an explanation before an approval.
+Andante makes a coding agent work in small steps and wait for a person's approval after each one. It works for any language, because it only looks at files, git diffs and approvals. The aim is to make generated code easy to engage with, by delivering it in pieces small enough to read. Andante trusts the developer to read them. It never quizzes anyone or asks for an explanation before an approval.
 
 ## Parts
 
@@ -46,9 +45,16 @@ Plans are Markdown files in the project, and each approval is a git commit. They
 Edits made with the agent's edit tools are refused before they happen. Changes made through the shell are only detected afterwards, and they block approval until the person has seen them. This guards against an agent that rushes ahead. It is not a security barrier against one that tries to break out.
 
 ## Runtime
-The core runs on Node.js 26 or later and uses no third-party packages. It starts with Node's permission system on, so its own code can reach only the project and its state folder, and has no network access. It refuses to run on older versions, because Node.js 24 accepts the same settings but leaves the network open.
+The core runs on Node.js 26 or later and uses no third-party packages. It starts with Node's permission system on, so its own code can reach only the project and its state folder, and has no network access. It refuses to run on older versions, because Node.js 24 accepts the same settings but leaves the network open. Node cannot limit which programs the core starts, and git itself runs unrestricted. Keeping the core small and free of outside code is the main protection.
 
-Node cannot limit which programs the core starts, and git itself runs unrestricted. Keeping the core small and free of outside code is the main protection.
+Installing the plugin does not install Node.js, so Claude Code and Copilot users need it first. In Claude Code, edits are refused if it is missing.
+
+## Installation
+Andante uses each tool's own plugin install, with no installer of its own. This repository is also the marketplace for Claude Code and Copilot, so each person adds it once. Claude Code and Copilot CLI then use their built-in plugin commands.
+
+- Claude Desktop, Code tab: add the marketplace with one command, then install from the plugin browser. Installing with clicks alone would probably need a listing in Anthropic's directory, which can come later.
+- Copilot app: add the marketplace and click Install on its Customize page.
+- OpenCode: no marketplace is documented. Its own command installs the plugin from npm.
 
 ## Size limits
 The defaults are 60 lines for this page and for the implementation plan, 80 for a module plan, and 150 changed lines per step. Each project can change them.
