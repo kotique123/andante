@@ -6,10 +6,13 @@ Contents:
 - How a step flows
 - What is stored
 - What can be enforced
-- Questions to settle
+- Runtime
+- Size limits
 
 ## Purpose
 Andante makes a coding agent work in small steps and wait for a person's approval after each one. It works for any language, because it only looks at files, git diffs and approvals.
+
+The aim is to make generated code easy to engage with, by delivering it in pieces small enough to read. Andante trusts the developer to read them. It never quizzes anyone or asks for an explanation before an approval.
 
 ## Parts
 
@@ -42,7 +45,10 @@ Plans are Markdown files in the project, and each approval is a git commit. They
 ## What can be enforced
 Edits made with the agent's edit tools are refused before they happen. Changes made through the shell are only detected afterwards, and they block approval until the person has seen them. This guards against an agent that rushes ahead. It is not a security barrier against one that tries to break out.
 
-## Questions to settle
-- Should `/approve` require one sentence on what the step does? Proposed: yes, with a way to skip it for trivial steps.
-- Are the starting limits right? Proposed: 60 lines for this page and the implementation plan, 80 per module plan, and 150 changed lines per step.
-- Is Node.js acceptable as something users must install for Claude Code and Copilot? Proposed: yes, with a standalone program possible later.
+## Runtime
+The core runs on Node.js 26 or later and uses no third-party packages. It starts with Node's permission system on, so its own code can reach only the project and its state folder, and has no network access. It refuses to run on older versions, because Node.js 24 accepts the same settings but leaves the network open.
+
+Node cannot limit which programs the core starts, and git itself runs unrestricted. Keeping the core small and free of outside code is the main protection.
+
+## Size limits
+The defaults are 60 lines for this page and for the implementation plan, 80 for a module plan, and 150 changed lines per step. Each project can change them.
