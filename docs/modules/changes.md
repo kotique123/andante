@@ -4,7 +4,7 @@ Contents:
 - Purpose
 - How it works
 - Units
-- To decide
+- Commit hooks
 
 ## Purpose
 Answers what changed since the last approval and how big the change is. It also commits an approved step.
@@ -27,5 +27,5 @@ The commit is built from the snapshot you reviewed, not from whatever is on disk
 - countLines: adds up the changed lines
 - commitSnapshot: commits a reviewed snapshot
 
-## To decide
-Should approving a step run the project's own commit hooks? Proposed: no. A hook such as a formatter can change code after you reviewed it. The hooks would still be worth running as part of a step's checks.
+## Commit hooks
+Approving a step does not run the project's own commit hooks. A hook such as a formatter could change code after you reviewed it. The hooks can run earlier, as part of a step's checks.
